@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Development tools on acmayo.io</title>
+    <link>http://localhost:1313/projects/development-tools/</link>
+    <description>Recent content in Development tools on acmayo.io</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/projects/development-tools/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sly-compatibility for MGL-PAX</title>
+      <link>http://localhost:1313/projects/development-tools/sly-compatibility-for-mgl-pax/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/development-tools/sly-compatibility-for-mgl-pax/</guid>
+      <description>&lt;p&gt;&#xA;Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language&#xA;servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully&#xA;functional live image of compiled and evaluated Lisp code. They tend to provide both the kind of&#xA;static analysis one might expect of an LSP in, say, Python, and a REPL environment for interactive&#xA;coding.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language
+servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully
+functional live image of compiled and evaluated Lisp code. They tend to provide both the kind of
+static analysis one might expect of an LSP in, say, Python, and a REPL environment for interactive
+coding.</p>
+<p>
+The issue here is that the <code>MGL-PAX</code> library for documentation generation in Common Lisp was
+developed by Gabor Melis to work with the older SLIME and not the newer, more feature-ful Sly, which
+is what I use. A previous PR to fix compatibility with Sly had stalled out. Since I wanted to use
+<code>MGL-PAX</code> without having to swap out Sly for SLIME, I spent a couple days working out how to fix the
+issues with the existing PR and resolve conflicts between the PR branch and the main <code>MGL-PAX</code>
+branch. (In particular, handling of definition objects had been abstracted out of <code>MGL-PAX</code> in the
+meantime and into a seperate library, <a href="https://github.com/melisgl/dref#x-28DREF-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29">DREF</a>). Working in Elisp (which is similar to but distinct from
+Common Lisp) along side the Common Lisp part of the project took a bit of getting used to.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Treesitter in C&#43;&#43;</title>
+      <link>http://localhost:1313/projects/development-tools/treesitter-in-c/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/development-tools/treesitter-in-c/</guid>
+      <description>&lt;p&gt;&#xA;This was primarily a learning exercise both for C++ development (Treesitter itself is in a&#xA;combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is&#xA;a little more manageable, various features of treesitter got stripped out (for instance, incremental&#xA;parsing).&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+This was primarily a learning exercise both for C++ development (Treesitter itself is in a
+combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is
+a little more manageable, various features of treesitter got stripped out (for instance, incremental
+parsing).</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

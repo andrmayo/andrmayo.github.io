@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>acmayo.io</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on acmayo.io</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 28 Nov 2026 15:22:24 -0500</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Greek lacuna project</title>
+      <link>http://localhost:1313/projects/machine-learning/greek-lacuna-project/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/machine-learning/greek-lacuna-project/</guid>
+      <description>&lt;p&gt;&#xA;The basic idea here was to try to create a model that can fill lacunae (gaps) in Ancient Greek&#xA;papyrus texts (i.e. writing that survives as written down in the ancient world, not as copied in&#xA;later manuscripts). This tricky thing here is that available corpus of Ancient Greek papyrus is&#xA;quite limited in size.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+The basic idea here was to try to create a model that can fill lacunae (gaps) in Ancient Greek
+papyrus texts (i.e. writing that survives as written down in the ancient world, not as copied in
+later manuscripts). This tricky thing here is that available corpus of Ancient Greek papyrus is
+quite limited in size.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>XML citation identifier</title>
+      <link>http://localhost:1313/projects/machine-learning/xml-citation-identifier/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/machine-learning/xml-citation-identifier/</guid>
+      <description>&lt;p&gt;&#xA;This project arose out of fairly practical concerns working with complex XML files for the Perseus&#xA;Digital Library, which follow a fairly detailed and rigid schema (TEI-Epidoc). I had previously&#xA;worked on a finite-state machine for converting natural-language style citations to ancient works&#xA;into Perseus&amp;#39; own machine-actionable format. Now the goal was to actually insert tags into the XML&#xA;to identify citations in XML files that hadn&amp;#39;t received sufficiently thorough editorial work.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+This project arose out of fairly practical concerns working with complex XML files for the Perseus
+Digital Library, which follow a fairly detailed and rigid schema (TEI-Epidoc). I had previously
+worked on a finite-state machine for converting natural-language style citations to ancient works
+into Perseus&#39; own machine-actionable format. Now the goal was to actually insert tags into the XML
+to identify citations in XML files that hadn&#39;t received sufficiently thorough editorial work.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>SBOM generation for gRPC</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/sbom-generation-for-grpc/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/sbom-generation-for-grpc/</guid>
+      <description>&lt;p&gt;&#xA;Dependency management in modern software engineering has to be some combination of fascinating and&#xA;vexing. In my efforts to find it more fascinating than vexing, and given the increased importance of&#xA;keeping track of supply chains for major software projects, there&amp;#39;s a lot of value in automating and&#xA;standardizing dependency-data generation. This had been raised as an issue for the gRPC C++ project,&#xA;which uses Bazel. The advantage of Bazel here is that its mandate of hermeticity and reproducibility&#xA;means that it should be possible to extract all dependencies from the dependency graph (as managed&#xA;by Bazel) with the necessary metadata for an SBOM file in a standard format such as CycloneDX.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+Dependency management in modern software engineering has to be some combination of fascinating and
+vexing. In my efforts to find it more fascinating than vexing, and given the increased importance of
+keeping track of supply chains for major software projects, there&#39;s a lot of value in automating and
+standardizing dependency-data generation. This had been raised as an issue for the gRPC C++ project,
+which uses Bazel. The advantage of Bazel here is that its mandate of hermeticity and reproducibility
+means that it should be possible to extract all dependencies from the dependency graph (as managed
+by Bazel) with the necessary metadata for an SBOM file in a standard format such as CycloneDX.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Morpheus Python API</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/morpheus-python-api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/morpheus-python-api/</guid>
+      <description>&lt;p&gt;&#xA;This started out of an interest on my part in running experiments with LLMs to see how well they&#xA;handle Latin and Greek texts. It&amp;#39;s convenient to have an on-demand source of ground truth when it&#xA;comes to morphological parsing, and the most well-known tool to do this is Morpheus, a C application&#xA;(written in the late 80s or early 90s by Greg Crane in Kernighan-Richie style code). There are a&#xA;couple APIs that essentially wrap the binary and provide a more convenient interface, including the&#xA;&lt;a href=&#34;https://github.com/perseids-tools/morpheus-perseids-api&#34;&gt;Perseid Ruby API&lt;/a&gt;, but I wanted something that:&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+This started out of an interest on my part in running experiments with LLMs to see how well they
+handle Latin and Greek texts. It&#39;s convenient to have an on-demand source of ground truth when it
+comes to morphological parsing, and the most well-known tool to do this is Morpheus, a C application
+(written in the late 80s or early 90s by Greg Crane in Kernighan-Richie style code). There are a
+couple APIs that essentially wrap the binary and provide a more convenient interface, including the
+<a href="https://github.com/perseids-tools/morpheus-perseids-api">Perseid Ruby API</a>, but I wanted something that:</p>
+<ol>
+<li>exposes an API to Morpheus via routes so that Morpheus can easily be run as its own service</li>
+<li>allows for asynchronous calls to the binary via these endpoints (I&#39;m still not entirely sure how
+much this part matters)</li>
+<li>provides a CLI that mirrors using the Morpheus binary directly, but is easy to install</li>
+<li>provides convenient library functions</li>
+<li>optionally structures output using dataclasses (the raw Morpheus string output being rather
+unwieldy)</li>
+</ol>
+<p>More or less because it&#39;s what I&#39;m faimilar with, I did the API for Morpheus-as-a-service with
+FastAPI. For the sake of easy-to-use library functions, there&#39;s some duplication between synchronous
+and asynchronous versions of the same functions.</p>
+<p>
+The <code>cruncher</code> binary from Morpheus is exposed and given optional structured outputs (which can be
+in utf-8, rather than betacode) pretty thoroughly. The <code>gener</code> binary is also exposed, but this is a
+bit more of a work-in-progress.</p>
+<p>
+To make the C binaries play nice with large batched inputs, and also to combine the C source from
+the <a href="https://github.com/perseids-tools/morpheus">Perseids Morpheus</a> with the the parsing for Italian words in the older <a href="https://github.com/PerseusDL/morpheus">Perseus Morpheus</a>, the
+relevant Makefile targets use <code>sed</code> to patch in changes to the C source. This is a little hacky, but
+felt better than creating another fork of Morpheus for a few minor changes.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Pymarc CSV</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/pymarc-csv/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/pymarc-csv/</guid>
+      <description></description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>Sly-compatibility for MGL-PAX</title>
+      <link>http://localhost:1313/projects/development-tools/sly-compatibility-for-mgl-pax/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/development-tools/sly-compatibility-for-mgl-pax/</guid>
+      <description>&lt;p&gt;&#xA;Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language&#xA;servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully&#xA;functional live image of compiled and evaluated Lisp code. They tend to provide both the kind of&#xA;static analysis one might expect of an LSP in, say, Python, and a REPL environment for interactive&#xA;coding.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language
+servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully
+functional live image of compiled and evaluated Lisp code. They tend to provide both the kind of
+static analysis one might expect of an LSP in, say, Python, and a REPL environment for interactive
+coding.</p>
+<p>
+The issue here is that the <code>MGL-PAX</code> library for documentation generation in Common Lisp was
+developed by Gabor Melis to work with the older SLIME and not the newer, more feature-ful Sly, which
+is what I use. A previous PR to fix compatibility with Sly had stalled out. Since I wanted to use
+<code>MGL-PAX</code> without having to swap out Sly for SLIME, I spent a couple days working out how to fix the
+issues with the existing PR and resolve conflicts between the PR branch and the main <code>MGL-PAX</code>
+branch. (In particular, handling of definition objects had been abstracted out of <code>MGL-PAX</code> in the
+meantime and into a seperate library, <a href="https://github.com/melisgl/dref#x-28DREF-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29">DREF</a>). Working in Elisp (which is similar to but distinct from
+Common Lisp) along side the Common Lisp part of the project took a bit of getting used to.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Treesitter in C&#43;&#43;</title>
+      <link>http://localhost:1313/projects/development-tools/treesitter-in-c/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/development-tools/treesitter-in-c/</guid>
+      <description>&lt;p&gt;&#xA;This was primarily a learning exercise both for C++ development (Treesitter itself is in a&#xA;combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is&#xA;a little more manageable, various features of treesitter got stripped out (for instance, incremental&#xA;parsing).&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+This was primarily a learning exercise both for C++ development (Treesitter itself is in a
+combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is
+a little more manageable, various features of treesitter got stripped out (for instance, incremental
+parsing).</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>First Post</title>
+      <link>http://localhost:1313/posts/first-post/</link>
+      <pubDate>Sat, 28 Nov 2026 15:22:24 -0500</pubDate>
+      <guid>http://localhost:1313/posts/first-post/</guid>
+      <description>&lt;p&gt;&#xA;This is a test post to see if the blogging setup works reasonably.&lt;/p&gt;&#xA;&lt;div id=&#34;outline-container-headline-1&#34; class=&#34;outline-2&#34;&gt;&#xA;&lt;h2 id=&#34;headline-1&#34;&gt;&#xA;Website&#xA;&lt;/h2&gt;&#xA;&lt;div id=&#34;outline-text-headline-1&#34; class=&#34;outline-text-2&#34;&gt;&#xA;&lt;p&gt;&#xA;This is a static site generated with Hugo using the bearcub theme. The actual text data for projects&#xA;and posts come from org files, which Hugo is able to handle directly. This was a pleasant surprise,&#xA;as I had initially assumed I&amp;#39;d need to export to HTML or markdown.&lt;/p&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;</description>
+      <content:encoded><![CDATA[
+<p>
+This is a test post to see if the blogging setup works reasonably.</p>
+<div id="outline-container-headline-1" class="outline-2">
+<h2 id="headline-1">
+Website
+</h2>
+<div id="outline-text-headline-1" class="outline-text-2">
+<p>
+This is a static site generated with Hugo using the bearcub theme. The actual text data for projects
+and posts come from org files, which Hugo is able to handle directly. This was a pleasant surprise,
+as I had initially assumed I&#39;d need to export to HTML or markdown.</p>
+</div>
+</div>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

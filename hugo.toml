@@ -1,0 +1,45 @@
+baseURL = 'https://acmayo.io'
+locale = 'en-us'
+title = 'acmayo.io'
+theme = 'hugo-bearcub'
+
+[[menus.main]]
+name = 'Home'
+pageRef = '/'
+weight = 10
+
+[[menus.main]]
+name = 'Projects'
+pageRef = '/projects'
+weight = 20
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 30
+
+[params]
+DateFormat = "2.1.2006"
+
+[params.author]
+name = 'Andrew C. Mayo'
+
+[module]
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+[[module.mounts]]
+source = 'projects.org'
+target = 'assets/projects.org'
+[[module.mounts]]
+source = 'projects-overview.org'
+target = 'assets/projects-overview.org'
+[[module.mounts]]
+source = 'content'
+target = 'content'
+[[module.mounts]]
+source = 'posts'
+target = 'content/posts'
+
+[security]
+allowContent = ['! ^text/html$']

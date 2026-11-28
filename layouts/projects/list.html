@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $overview := (resources.Get "projects-overview.org").Content }}
+  {{ partial "project-nav.html" . }}
+  <content>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{/* The main Projects page */}}
+    {{ if eq .RelPermalink "/projects/" }}
+      {{ $overview | .RenderString (dict "markup" "org" "display" "block") }}
+    {{ end }}
+    {{/* A category page with its own projects */}}
+    {{ range
+      .RegularPages.ByWeight
+    }}
+      {{ partial "project-preview.html" . }}
+    {{ end }}
+  </content>
+{{ end }}

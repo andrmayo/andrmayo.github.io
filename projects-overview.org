@@ -1,0 +1,15 @@
+#+OPTIONS: toc:nil
+
+* Overview
+
+This is meant to keep track of various projects I've worked on, mainly as a way to keep them in mind
+(and perhaps return to projects that deserve a bit more polish), and at the same time keep a working,
+public portfolio.
+
+The headings are somewhat arbitrary, but are meant to reflect the kind of thinking that went into
+the project, rather than application domain or programming language. My plan is to add tags to keep
+track of this kind of thing. If I ever get around to writing (whether of a descriptive or essayistic
+character), the idea is that it will also be straightforward to link to descriptions of relevant
+projects.
+
+

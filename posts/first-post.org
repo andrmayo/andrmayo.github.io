@@ -1,0 +1,12 @@
+#+TITLE: First Post
+#+DATE: 2026-11-28T15:22:24-05:00
+#+DRAFT: false
+#+OPTIONS: toc:nil
+
+This is a test post to see if the blogging setup works reasonably.
+
+* Website
+
+This is a static site generated with Hugo using the bearcub theme. The actual text data for projects
+and posts come from org files, which Hugo is able to handle directly. This was a pleasant surprise,
+as I had initially assumed I'd need to export to HTML or markdown.

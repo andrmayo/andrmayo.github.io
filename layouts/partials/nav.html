@@ -1,0 +1,15 @@
+{{ $page := . }}
+{{ range .Site.Menus.main.ByWeight }}
+  {{ $current := "" }}
+  {{ with .Page }}
+    {{ if eq $page . }}
+      {{ $current = "page" }}
+    {{ else if and (not .IsHome) ($page.IsDescendant .) }}
+      {{ $current = "true" }}
+    {{ end }}
+  {{ end }}
+  <a href="{{ .URL }}" {{ with $current }}aria-current="{{ . }}"{{ end }}
+    >{{ .Name }}</a
+  >
+{{ end }}
+<a href="{{ absURL "index.xml" }}">RSS</a>

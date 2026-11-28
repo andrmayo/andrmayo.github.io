@@ -1,0 +1,22 @@
+{{ $overview := (resources.Get "projects-overview.org").Content }}
+{{ $current := . }}
+{{ with site.GetPage "/projects" }}
+  <nav class="project-nav">
+    <a
+      href="{{ .RelPermalink }}"
+      {{ if eq $current . }}aria-current="page"{{ end }}
+      >Overview</a
+    >
+    {{ range .Sections.ByWeight }}
+      <a
+        href="{{ .RelPermalink }}"
+        {{ if eq $current . }}
+          aria-current="page"
+        {{ else if $current.IsDescendant . }}
+          aria-current="true"
+        {{ end }}
+        >{{ .Title }}</a
+      >
+    {{ end }}
+  </nav>
+{{ end }}

@@ -1,0 +1,6 @@
+<h3>{{ .Title }}</h3>
+{{ $url := .RelPermalink }}
+{{ with .Plain | htmlUnescape | strings.TrimSpace }}
+  <p class="preview">{{ . }}</p>
+  <p><a href="{{ $url }}">Read more...</a></p>
+{{ end }}

@@ -1,0 +1,33 @@
+{{ $text := (resources.Get "projects.org").Content }}
+{{ $weight := 0 }}
+
+{{/* Each "* " heading is a category section */}}
+{{ range after 1 (split (print "\n" $text) "\n* ") }}
+  {{ $parts := split . "\n** " }}
+  {{ $intro := split (index $parts 0) "\n" }}
+  {{ $category := index $intro 0 | strings.TrimSpace }}
+  {{ $slug := anchorize $category }}
+  {{ $weight = add $weight 1 }}
+
+  {{ $.AddPage (dict
+    "kind" "section"
+    "path" $slug
+    "title" $category
+    "weight" $weight
+    "content" (dict "mediaType" "text/org" "value" (delimit (after 1 $intro) "\n"))
+  ) }}
+
+  {{/* Each "** " heading is a project in the category */}}
+  {{ range after 1 $parts }}
+    {{ $weight = add $weight 1 }}
+    {{ $lines := split  . "\n" }}
+    {{ $title := index $lines 0 | strings.TrimSpace }}
+
+    {{ $.AddPage (dict
+      "path" (printf "%s/%s" $slug (anchorize $title))
+      "title" $title
+      "weight" $weight
+      "content" (dict "mediaType" "text/org" "value" (delimit (after 1 $lines) "\n"))
+      ) }}
+  {{ end }}
+{{ end }}

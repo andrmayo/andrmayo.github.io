@@ -1,0 +1,7 @@
+{{ define "main" }} {{ partial "project-nav.html" . }}
+<content>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <p><a href="{{ .Parent.RelPermalink }}">Back to {{ .Parent.Title }}</a></p>
+</content>
+{{ end }}

@@ -1,0 +1,92 @@
+#+STARTUP: overview
+#+OPTIONS: num:nil
+#+OPTIONS: toc:nil
+#+TITLE: Projects
+
+* Machine learning
+
+** Greek lacuna project
+
+The basic idea here was to try to create a model that can fill lacunae (gaps) in Ancient Greek
+papyrus texts (i.e. writing that survives as written down in the ancient world, not as copied in
+later manuscripts). This tricky thing here is that available corpus of Ancient Greek papyrus is
+quite limited in size.
+
+** XML citation identifier
+
+This project arose out of fairly practical concerns working with complex XML files for the Perseus
+Digital Library, which follow a fairly detailed and rigid schema (TEI-Epidoc). I had previously
+worked on a finite-state machine for converting natural-language style citations to ancient works
+into Perseus' own machine-actionable format. Now the goal was to actually insert tags into the XML
+to identify citations in XML files that hadn't received sufficiently thorough editorial work.
+
+
+* Data and text processing
+
+** SBOM generation for gRPC
+
+Dependency management in modern software engineering has to be some combination of fascinating and
+vexing. In my efforts to find it more fascinating than vexing, and given the increased importance of
+keeping track of supply chains for major software projects, there's a lot of value in automating and
+standardizing dependency-data generation. This had been raised as an issue for the gRPC C++ project,
+which uses Bazel. The advantage of Bazel here is that its mandate of hermeticity and reproducibility
+means that it should be possible to extract all dependencies from the dependency graph (as managed
+by Bazel) with the necessary metadata for an SBOM file in a standard format such as CycloneDX.
+
+** Morpheus Python API
+
+This started out of an interest on my part in running experiments with LLMs to see how well they
+handle Latin and Greek texts. It's convenient to have an on-demand source of ground truth when it
+comes to morphological parsing, and the most well-known tool to do this is Morpheus, a C application
+(written in the late 80s or early 90s by Greg Crane in Kernighan-Richie style code). There are a
+couple APIs that essentially wrap the binary and provide a more convenient interface, including the
+[[https://github.com/perseids-tools/morpheus-perseids-api][Perseid Ruby API]], but I wanted something that:
+
+1. exposes an API to Morpheus via routes so that Morpheus can easily be run as its own service
+2. allows for asynchronous calls to the binary via these endpoints (I'm still not entirely sure how
+   much this part matters)
+3. provides a CLI that mirrors using the Morpheus binary directly, but is easy to install
+4. provides convenient library functions
+5. optionally structures output using dataclasses (the raw Morpheus string output being rather
+   unwieldy)
+
+More or less because it's what I'm faimilar with, I did the API for Morpheus-as-a-service with
+FastAPI. For the sake of easy-to-use library functions, there's some duplication between synchronous
+and asynchronous versions of the same functions.
+
+The ~cruncher~ binary from Morpheus is exposed and given optional structured outputs (which can be
+in utf-8, rather than betacode) pretty thoroughly. The ~gener~ binary is also exposed, but this is a
+bit more of a work-in-progress.
+
+To make the C binaries play nice with large batched inputs, and also to combine the C source from
+the [[https://github.com/perseids-tools/morpheus][Perseids Morpheus]] with the the parsing for Italian words in the older [[https://github.com/PerseusDL/morpheus][Perseus Morpheus]], the
+relevant Makefile targets use ~sed~ to patch in changes to the C source. This is a little hacky, but
+felt better than creating another fork of Morpheus for a few minor changes.
+
+** Pymarc CSV
+
+* Development tools
+
+** Sly-compatibility for MGL-PAX
+
+Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language
+servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully
+functional live image of compiled and evaluated Lisp code. They tend to provide both the kind of
+static analysis one might expect of an LSP in, say, Python, and a REPL environment for interactive
+coding.
+
+The issue here is that the ~MGL-PAX~ library for documentation generation in Common Lisp was
+developed by Gabor Melis to work with the older SLIME and not the newer, more feature-ful Sly, which
+is what I use. A previous PR to fix compatibility with Sly had stalled out. Since I wanted to use
+~MGL-PAX~ without having to swap out Sly for SLIME, I spent a couple days working out how to fix the
+issues with the existing PR and resolve conflicts between the PR branch and the main ~MGL-PAX~
+branch. (In particular, handling of definition objects had been abstracted out of ~MGL-PAX~ in the
+meantime and into a seperate library, [[https://github.com/melisgl/dref#x-28DREF-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29][DREF]]). Working in Elisp (which is similar to but distinct from
+Common Lisp) along side the Common Lisp part of the project took a bit of getting used to.
+
+** Treesitter in C++
+
+This was primarily a learning exercise both for C++ development (Treesitter itself is in a
+combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is
+a little more manageable, various features of treesitter got stripped out (for instance, incremental
+parsing).

@@ -1,0 +1,11 @@
+<h3>{{ .Title }}</h3>
+<p class="byline">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">
+    {{ .Date.Format (default "2006-01-02" site.Params.dateFormat) }}
+  </time>
+</p>
+{{ $url := .RelPermalink }}
+{{ with .Plain | htmlUnescape | strings.TrimSpace }}
+  <p class="preview">{{ . }}</p>
+  <p><a href="{{ $url }}">Read more...</a></p>
+{{ end }}

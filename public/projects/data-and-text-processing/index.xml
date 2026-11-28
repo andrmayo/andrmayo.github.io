@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Data and text processing on acmayo.io</title>
+    <link>http://localhost:1313/projects/data-and-text-processing/</link>
+    <description>Recent content in Data and text processing on acmayo.io</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/projects/data-and-text-processing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SBOM generation for gRPC</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/sbom-generation-for-grpc/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/sbom-generation-for-grpc/</guid>
+      <description>&lt;p&gt;&#xA;Dependency management in modern software engineering has to be some combination of fascinating and&#xA;vexing. In my efforts to find it more fascinating than vexing, and given the increased importance of&#xA;keeping track of supply chains for major software projects, there&amp;#39;s a lot of value in automating and&#xA;standardizing dependency-data generation. This had been raised as an issue for the gRPC C++ project,&#xA;which uses Bazel. The advantage of Bazel here is that its mandate of hermeticity and reproducibility&#xA;means that it should be possible to extract all dependencies from the dependency graph (as managed&#xA;by Bazel) with the necessary metadata for an SBOM file in a standard format such as CycloneDX.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+Dependency management in modern software engineering has to be some combination of fascinating and
+vexing. In my efforts to find it more fascinating than vexing, and given the increased importance of
+keeping track of supply chains for major software projects, there&#39;s a lot of value in automating and
+standardizing dependency-data generation. This had been raised as an issue for the gRPC C++ project,
+which uses Bazel. The advantage of Bazel here is that its mandate of hermeticity and reproducibility
+means that it should be possible to extract all dependencies from the dependency graph (as managed
+by Bazel) with the necessary metadata for an SBOM file in a standard format such as CycloneDX.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Morpheus Python API</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/morpheus-python-api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/morpheus-python-api/</guid>
+      <description>&lt;p&gt;&#xA;This started out of an interest on my part in running experiments with LLMs to see how well they&#xA;handle Latin and Greek texts. It&amp;#39;s convenient to have an on-demand source of ground truth when it&#xA;comes to morphological parsing, and the most well-known tool to do this is Morpheus, a C application&#xA;(written in the late 80s or early 90s by Greg Crane in Kernighan-Richie style code). There are a&#xA;couple APIs that essentially wrap the binary and provide a more convenient interface, including the&#xA;&lt;a href=&#34;https://github.com/perseids-tools/morpheus-perseids-api&#34;&gt;Perseid Ruby API&lt;/a&gt;, but I wanted something that:&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>
+This started out of an interest on my part in running experiments with LLMs to see how well they
+handle Latin and Greek texts. It&#39;s convenient to have an on-demand source of ground truth when it
+comes to morphological parsing, and the most well-known tool to do this is Morpheus, a C application
+(written in the late 80s or early 90s by Greg Crane in Kernighan-Richie style code). There are a
+couple APIs that essentially wrap the binary and provide a more convenient interface, including the
+<a href="https://github.com/perseids-tools/morpheus-perseids-api">Perseid Ruby API</a>, but I wanted something that:</p>
+<ol>
+<li>exposes an API to Morpheus via routes so that Morpheus can easily be run as its own service</li>
+<li>allows for asynchronous calls to the binary via these endpoints (I&#39;m still not entirely sure how
+much this part matters)</li>
+<li>provides a CLI that mirrors using the Morpheus binary directly, but is easy to install</li>
+<li>provides convenient library functions</li>
+<li>optionally structures output using dataclasses (the raw Morpheus string output being rather
+unwieldy)</li>
+</ol>
+<p>More or less because it&#39;s what I&#39;m faimilar with, I did the API for Morpheus-as-a-service with
+FastAPI. For the sake of easy-to-use library functions, there&#39;s some duplication between synchronous
+and asynchronous versions of the same functions.</p>
+<p>
+The <code>cruncher</code> binary from Morpheus is exposed and given optional structured outputs (which can be
+in utf-8, rather than betacode) pretty thoroughly. The <code>gener</code> binary is also exposed, but this is a
+bit more of a work-in-progress.</p>
+<p>
+To make the C binaries play nice with large batched inputs, and also to combine the C source from
+the <a href="https://github.com/perseids-tools/morpheus">Perseids Morpheus</a> with the the parsing for Italian words in the older <a href="https://github.com/PerseusDL/morpheus">Perseus Morpheus</a>, the
+relevant Makefile targets use <code>sed</code> to patch in changes to the C source. This is a little hacky, but
+felt better than creating another fork of Morpheus for a few minor changes.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Pymarc CSV</title>
+      <link>http://localhost:1313/projects/data-and-text-processing/pymarc-csv/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/data-and-text-processing/pymarc-csv/</guid>
+      <description></description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+  </channel>
+</rss>
