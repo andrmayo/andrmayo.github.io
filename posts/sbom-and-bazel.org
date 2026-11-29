@@ -1,0 +1,62 @@
+#+TITLE: SBOM notes
+#+DATE: 2026-11-28T22:46:38-05:00
+#+DRAFT: false
+#+OPTIONS: toc:nil
+
+I've recently been working on (partially) [[/projects/data-and-text-processing/sbom-generation-for-grpc/][automating the generation of SBOM files for Bazel
+projects]]. Here, I want to record some notes on the process.
+
+First of all, the goal of having standardized, easily machine-actionable data files recording all
+dependencies for a project (especially a large, open-source project) has become a lot more salient
+of late. The reason for this is, of course, the proliferation of AI-identified software
+vulnerabilities, often targeting commonly used open-source libraries.
+
+It should, in principle, be pretty straightforward to generate SBOM files for a Bazel project. The
+goals of reproducibility and hermeticity for Bazel projects means that Bazel has to be "aware" of
+all the dependencies that go into the project (unless surreptitiously vendored-in without using
+Bazel's own vendoring functionality).
+
+One major obstacle here is the fact that the natural place to keep track of CVEs is the NVD
+database. I happened to navigate to the [[https://nvd.nist.gov/][vulnerability page for the NVD]] while writing this, and found
+that it was unavailable. Brief outages are a pretty minor nuisance, but the more serious issue is
+that its records of commonly used software packages and associated CVEs ("Common Vulnerabilities and
+Exposures") has pretty spotty coverage. I'm not sure why, but packages associated specifically with
+Bazel are near-uniformly absent from the NVD. Often, the data for the vendor of a package is off,
+for instance the ~gawk~ package has vendor ~fossies~, presumably based on the site where the mirror
+is hosted, rather something like ~gnu~ (~gaqk~ being the GNU implementation of AWK). This makes it
+pretty hard to heuristically generate CPEs ("Common Platform Enumeration", a standardized naming
+scheme for software developed by MITRE and maintained by NIST).
+
+This leads to the biggest hurdle I encountered in fully automating the generation of SBOM files from
+Bazel's dependency metadata, the CPEs. It's a pretty big desideratum for this kind of work to have
+the CPEs for all dependencies that have been assigned one in the NVD. The issue is that there's no
+good way of discovering what these are, since Bazel has nothing to do with them (nor would other
+standard build or dependency-management tools), and as mentioned above they can be hard to predict
+based off the kind of data available through standard tooling. If you wanted to fully automate the
+process, the best approach would be to use [[https://github.com/scanoss/purl2cpe?utm_source=chatgpt.com][purl2cpe]], since from Bazel metadata it's possible to
+construct the PURL ("Package URL") for a project, and from there the ~purl2cpe~ mappings give you a
+CPE. Ultimately this relies on curating mappings, so at some point a fully reliable approach is
+going to depend on manual (or LLM-assisted) curation. Heuristic approaches do exist
+(e.g. https://github.com/vulnerability-lookup/cpe-guesser, https://github.com/ra1nb0rn/cpe_search),
+but I'd be reluctant to depend on them at the moment.
+
+The approach I actually took (in part, to avoid bringing in additional dependencies) was to keep
+manually-curated mappings from PURLs to CPEs, and include a function (callable via a CLI flag) that
+verifies that all CPEs in the mapping actually exist in the NVD (and for plausible CPEs assigned to
+dependencies without a CPE in the NVD, verifying that that are in fact absent from the NVD). I also
+had Claude Sonnet 5.5 double check these.
+
+The other thing to be aware of is that, even with an API key, the NVD rate limits API requests
+fairly aggressively, so any automated NVD checking needs to account for this with delays whenever
+the API can't process a request. A cleaner solution would be to keep an up-to-date download of the
+NVD data, since this kind of thing only needs to run occasionally, the API is probably fine.
+
+One complication for doing this all via Bazel is handling module extensions. Repository rules are
+fairly straightforward, since they can be collected by traversing the dependency graph from ~bazel
+mod graph~ (adding ~--output=json~), and then additional metadata for each dependency can be
+collected via ~bazel mod show_repo <repo_name>~ to construct the PURL. We can include the
+~--extension_info=repos~ option to include module extension data. For ~use_repo_rules~ extensions
+(for packages that aren't available as Bazel modules), these can be collected and passed to
+~show_repo~. For module extensions that correspond to other package managers, e.g. ~pip~ or ~npm~,
+it should be possible to use relevant Bazel files specific to the package manager to get necessary
+metadata.
