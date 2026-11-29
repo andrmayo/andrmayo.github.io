@@ -1,4 +1,4 @@
-baseURL = 'https://acmayo.io'
+baseURL = 'https://acmayo.github.io'
 locale = 'en-us'
 title = 'acmayo.io'
 theme = 'hugo-bearcub'
@@ -43,3 +43,7 @@ target = 'content/posts'
 
 [security]
 allowContent = ['! ^text/html$']
+
+[caches]
+[caches.images]
+dir = ':cacheDir/images'
