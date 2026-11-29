@@ -1,6 +1,6 @@
-baseURL = 'https://acmayo.github.io'
+baseURL = 'https://andrmayo.github.io'
 locale = 'en-us'
-title = 'acmayo.io'
+title = 'andrmayo.github.io'
 theme = 'hugo-bearcub'
 
 [[menus.main]]
