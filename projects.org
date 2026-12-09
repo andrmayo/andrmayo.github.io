@@ -7,7 +7,7 @@
 
 ** Greek lacuna project
 
-https://github.com/andrmayo/greek_rnn https://greek-lacuna-project.firebaseapp.com/
+[[https://github.com/andrmayo/greek_rnn]] [[https://greek-lacuna-project.firebaseapp.com/]]
 
 The basic idea here was to try to create a model that can fill lacunae (gaps) in Ancient Greek
 papyrus texts (i.e. writing that survives as written down in the ancient world, not as copied in
@@ -16,7 +16,7 @@ quite limited in size.
 
 ** XML citation identifier
 
-https://github.com/andrmayo/perseus-citation-model
+[[https://github.com/andrmayo/perseus-citation-model]]
 
 This project arose out of fairly practical concerns working with complex XML files for the Perseus
 Digital Library, which follow a fairly detailed and rigid schema (TEI-Epidoc). I had previously
@@ -39,7 +39,7 @@ by Bazel) with the necessary metadata for an SBOM file in a standard format such
 
 ** Morpheus Python API
 
-https://github.com/andrmayo/morpheus-python-api
+[[https://github.com/andrmayo/morpheus-python-api]]
 
 This started out of an interest on my part in running experiments with LLMs to see how well they
 handle Latin and Greek texts. It's convenient to have an on-demand source of ground truth when it
@@ -71,7 +71,7 @@ felt better than creating another fork of Morpheus for a few minor changes.
 
 ** Pymarc CSV
 
-https://gitlab.com/pymarc/pymarc_csv
+[[https://gitlab.com/pymarc/pymarc_csv]]
 
 This grew out of some work for the University of Michigan library, and is in essence an extension to
 the Pymarc library for handling MARC data in CSV format, maintained as part of the Pymarc project on
@@ -89,11 +89,12 @@ in base64. This code didn't make it into the ~pymarc~ library, in part because i
 broadly relevant it was. The biggest challenge for writing was what in effect a parser for these
 mixed records was identifying where one base64 record stopped and another started.
 
+
 * Development tools
 
 ** Sly-compatibility for MGL-PAX
 
-https://github.com/melisgl/mgl-pax
+[[https://github.com/melisgl/mgl-pax]]
 
 Common Lisp development tends to be done in Emacs using SLIME or Sly, which are similar to language
 servers (in a broad sense, they ARE language servers) but unlike with modern LSPs use a fully
@@ -112,7 +113,7 @@ Common Lisp) along side the Common Lisp part of the project took a bit of gettin
 
 ** Treesitter in C++
 
-https://github.com/andrmayo/ts-ref
+[[https://github.com/andrmayo/ts-ref]]
 
 This was a learning exercise both for C++ development (Treesitter itself is in a
 combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is
