@@ -14,6 +14,59 @@ papyrus texts (i.e. writing that survives as written down in the ancient world, 
 later manuscripts). This tricky thing here is that available corpus of Ancient Greek papyrus is
 quite limited in size.
 
+In a sense, this is a very straightforward task: many modern language models are trained on masked
+language modelling, and lacuna-filling is nothing more than a masked language modelling task. Where
+things get difficult is that the corpus of Greek papyrological texts is small, and relatively hard
+to exploit transfer learning with. The spellings are highly variable, and the genre of texts is very
+different from the ancient and medieval literary bodies of texts.
+
+The available machine-actionable papyrus corpus has 177960 texts, with an average of 275
+characters. The divergence between these texts and Greek texts more broadly is quite relevant. This
+simplest approach, which is what I tried first, is simply to take a BERT model that’s been
+pretrained for Ancient Greek and fine-tune it for MLM here. But there are a couple of issues with
+this. One is an issue of tokenization: for this task, where very frequently single characters are
+missing, we really want character-level tokenization, rather than BERT’s WordPiece tokenization
+(merging tokens based on what leads to maximizing the corpus likelihood). The second, more serious
+issue, is simply that the corpus is quite dissimilar. And indeed, it turns out that the Ancient
+Greek BERT model, which performs well for classification tasks (for instance) on Ancient Greek
+texts, can’t between a simple trigram baseline here.
+
+There is, however, some research on using LSTMs for similar tasks with small ancient corpora, so
+that’s what I wound up doing. An LSTM is much more viable for training from scratch on a small
+corpus as compared to a transformer. And an LSTM, as opposed to other RNNs, still manages to do
+factor in longer-range dependencies, which is also highly relevant here. At the same time, LSTMs
+introduce a strong sequential inductive bias, which is quite relevant: the nearest tokens are far
+and away most relevant for getting a workable solution.  In order to get a real sense of the
+performance of the model, I defined the test task differently from the training task. In training,
+existing tokens were simply masked. But for evaluation, I used actual lacunae in the text, and the
+reconstructions done by modern scholars as the ground truth. One obvious issue with this is that the
+scholars might be wrong: a model that got everything right might still get less than an accuracy of
+1, and possibly much lower. But this still seems like a fair way to compare models.
+
+Something that proved extremely important here was the masking strategy. Given that lacunae are of
+variable sizes, it seems important to mask different sequence lengths at random. Another thing is to
+remask each epoch in order to prevent the model from memorizing the training data. But simple
+experimentation with these masking strategies proved somewhat surprising. Remasking was, indeed,
+very important, and the models did overfit without it. But interestingly, the model with
+randomly-sized contiguous masks seems to overfit more severely than the model that simply masked
+random characters. The reason seems to have been that the effective dimensionality of the input is
+lower with contiguous masks. Because there are fewer borders between masked and unmasked regions,
+the LSTM was better able to memorize the labels. Another interesting pattern was that after a
+certain point, dev loss started to worsen while dev accuracy kept improving. The reason seems to be
+that the model as being pushed towards prioritizing getting the argmax right at the expense of the
+loss itself. These models get test accuracy statistics somewhere between 0.19 and 0.25.
+
+All of these things suggested to me that the model wasn’t handling sequences well, but instead was
+treating each token independently, which of course it was.  The solution turned out to be adding a
+decoded sequence decoder. For this, a GRU model seems to work better than a single-layer LSTM. The
+gains here were massive: accuracy of 0.56 on held-out data, over double what I had without the
+decoder, and the elimination of the perplexing pattern of worsening dev loss with improving dev
+accuracy. For context, DeepMind’s Ithaca project reported an accuracy of 0.62 for the similar task
+of filling gaps in inscriptions. In addition, they used a much heavier BigBird architecture for
+this, whereas the present application can be run (although not at scale) even on a decent CPU. Now,
+this isn’t exactly an apples-to-apples comparison given my idiosyncratic test task and the Ithaca
+projects other goals, but it’s certainly very promising to my mind.
+
 ** XML citation identifier
 
 [[https://github.com/andrmayo/perseus-citation-model]]
@@ -115,7 +168,6 @@ Common Lisp) along side the Common Lisp part of the project took a bit of gettin
 
 [[https://github.com/andrmayo/ts-ref]]
 
-This was a learning exercise both for C++ development (Treesitter itself is in a
-combination of Rust and C) and how GLR(1) parsers (and context-free grammars) work. To make this is
-a little more manageable, various features of treesitter got stripped out (for instance, incremental
-parsing).
+This was a learning exercise both for C++ development (Treesitter itself is in a combination of Rust
+and C) and how GLR(1) parsers (and context-free grammars) work. To make this is a little more
+manageable, various features of treesitter got stripped out (for instance, incremental parsing).
