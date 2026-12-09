@@ -1,6 +1,6 @@
 baseURL = 'https://andrmayo.github.io'
 locale = 'en-us'
-title = 'andrmayo.github.io'
+title = 'Andrew C. Mayo, PhD'
 theme = 'hugo-bearcub'
 
 [[menus.main]]
