@@ -77,6 +77,71 @@ worked on a finite-state machine for converting natural-language style citations
 into Perseus' own machine-actionable format. Now the goal was to actually insert tags into the XML
 to identify citations in XML files that hadn't received sufficiently thorough editorial work.
 
+*** Token Classification in Structurally Rich XML Domains
+
+Simple NER tasks for transformer involve learning semantic and syntactic
+structures in texts in a target domain to identify certain kinds of entities,
+e.g. persons or organizations. There may be some structural elements in texts
+in the target domain that correlation with this, for instance footnotes with
+bibliographic references in relation to personal names in research papers. But
+for the most part, we’re dealing with the semantic and syntactic structures of
+natural language.
+
+For this project, I wanted to see how NER with encoder transformers carries
+over to complex XML documents with a schema-bound relationship between the
+relevant entities and explicit, nested structures. The TEI-Epidoc schema deter-
+mines how citations to ancient works get wrapped in tags, as do accompanying
+quotations. On the one hand, this stands to make the task much easier: the
+structural patterns in natural language for NER are implicit and noisy, whereas
+XML structures give an abundance of explicit and consistent structure. In other
+words, there’s an abundance of signal. On the other hand, this abundance
+of explicit structure also means that it’s very easy for high-variance models
+to overfit. At the same time, a simpler model, or indeed a purely rule based
+model, doesn’t work either, given that despite the surrounding XML structures,
+identifying citations to ancient works still requires a great deal of contextual
+natural language understanding, and therefore something with the representa-
+tional power of a transformer model. One obvious question here is whether
+the surrounding XML structure is more of a help or hindrance to the task of
+identifying (and ultimately tagging) relevant citations.
+
+My experiments did indeed confirm that the abundance of signal in these complex
+XML documents does make the task quite a bit more challenging. On a naive
+implementation where I simply finetune DeBERTa on the training corpus, the
+XML-structured text is actually leads to worse performance than plain text:
+on the test set, XML leads to ~0.5 F1 score, while plain text is ~0.8, a rather
+disappointing showing. There are a few reasons for this, but the biggest is that
+in the XML documents that have citation tags in them (necessary for training),
+there are a number of tags that implicitly leak the labels to the model. This is
+the biggest effect. The other issue is that the abundant structure leads to the
+model memorizing the training data. The solutions to these problems, however,
+lead to a F1 score of around ~0.9.
+
+Getting better performance out of this involved three things: curriculum learning,
+XML-aware data augmentation, and decoding with linear-chain CRF. It’s also
+turned out to be the case that running the model on a given document that
+already has citation tags is useful for estimating the quality of the existing
+tagging: if the F1 score on the document is significantly lower than on the corpus
+as a whole, this suggests that citation data is corrupt.
+
+*** Curriculum Learning for Low-Resource Scholarly NER
+
+The motivation for curriculum learning has a couple pieces. One is that the
+data is both sparse vis-a-vis citations, and the quality of the data is very uneven.
+The other is that there’s a larger corpus of XML files with the same schema,
+but slightly less relevant domain-wise. From another project, I had a corpus of
+snippets with high-quality citation tags as well. So what I wound up doing after
+a fair bit of experimentation was:
+
+• Phase 1: Clean, curated citation snippets (high signal-to-noise)
+• Phase 2: Full dictionary entries with augmentation to break spurious
+correlations (stripping tags that leak label information)
+• Phase 3: Full commentary text with tag random detention, approximating
+real-world deployment conditions
+
+A major factor in phase 2 and phase 3 is randomly stripped and injecting tags
+found to leak labels. I also found that dropout-both in the more standard sense
+of zeroing neurons randomly, and in the sense of dropping random words during
+training-helped avoid overfitting.
 
 * Data and text processing
 
